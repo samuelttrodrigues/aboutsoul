@@ -4,49 +4,41 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Soul | Rede social brasileira sem algoritmo</title>
-  <meta name="description" content="O Soul é uma rede social feita no Brasil com linha do tempo cronológica, perfis personalizáveis, votação comunitária e acesso verificado para maiores de 16 anos." />
+  <meta name="description" content="O Soul é uma rede social brasileira com linha do tempo cronológica, perfis personalizáveis, votação comunitária e verificação 16+ pelas lojas." />
   <link rel="icon" type="image/png" href="imgs/backgroundless.png" />
   <link rel="apple-touch-icon" href="imgs/backgroundless.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Spectral:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --obsidian: #0C0C11;
-      --obsidian-raised: #14141D;
-      --obsidian-card: #1A1A26;
-      --obsidian-line: rgba(244, 240, 226, 0.11);
-      --obsidian-line-strong: rgba(244, 240, 226, 0.22);
+      --bg: #050508;
+      --bg-elevated: #0B0B11;
+      --surface: rgba(255, 255, 255, 0.028);
+      --surface-hover: rgba(255, 255, 255, 0.048);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.09);
 
-      --violet: #5B4BC4;
-      --violet-bright: #7A6BE6;
-      --violet-soft: #C7BFFF;
-      --violet-deep: #342882;
+      --violet: #7366D0;
+      --violet-bright: #8E82F5;
+      --violet-glow: rgba(115, 102, 208, 0.34);
+      --studio-accent: #7366D0;
+      --emerald: #38C976;
 
-      --paper: #F4F0E2;
-      --paper-muted: #E7E1CE;
-      --ink: #17171E;
-      --ink-soft: #434352;
-      --ink-line: rgba(23, 23, 30, 0.14);
+      --text: #F4F5F8;
+      --text-secondary: #A1A6B8;
+      --text-muted: #72778A;
 
-      --text-on-dark: #F4F0E2;
-      --text-on-dark-muted: #B9B4C7;
-      --text-on-violet: #FAF8F2;
-      --text-on-violet-muted: #DED8FF;
-
-      --emerald: #39B96A;
-      --studio-accent: #7A6BE6;
-
-      --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-      --font-serif: 'Spectral', Georgia, serif;
-      --font-body: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --max-w: 1240px;
-      --gutter: clamp(1.25rem, 4vw, 3rem);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+      --gutter: clamp(1.25rem, 4vw, 2.5rem);
     }
 
     *, *::before, *::after {
@@ -57,40 +49,40 @@
 
     html {
       scroll-behavior: smooth;
-      background: var(--obsidian);
-      color: var(--text-on-dark);
+      background: var(--bg);
+      color: var(--text);
       font-family: var(--font-body);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
       color-scheme: dark;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
-      background: var(--obsidian);
-      color: var(--text-on-dark);
-      font-size: 1.0625rem;
-      line-height: 1.62;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.6;
       overflow-x: clip;
     }
 
     ::selection {
-      background: var(--violet-bright);
+      background: rgba(115, 102, 208, 0.55);
       color: #FFFFFF;
     }
 
     ::-webkit-scrollbar {
-      width: 10px;
+      width: 9px;
     }
     ::-webkit-scrollbar-track {
-      background: var(--obsidian);
+      background: var(--bg);
     }
     ::-webkit-scrollbar-thumb {
-      background: #2C2A40;
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 999px;
-      border: 2px solid var(--obsidian);
+      border: 2px solid var(--bg);
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: var(--violet-bright);
+      background: rgba(142, 130, 245, 0.55);
     }
 
     img {
@@ -112,9 +104,9 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--violet-soft);
+      outline: 2px solid var(--violet-bright);
       outline-offset: 3px;
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
     .container {
@@ -122,1004 +114,959 @@
       margin-inline: auto;
     }
 
-    /* Skip link */
-    .skip-link {
-      position: absolute;
-      top: -120px;
-      left: 1rem;
-      z-index: 200;
-      background: var(--paper);
-      color: var(--ink);
-      padding: 0.75rem 1.25rem;
-      border-radius: 999px;
-      font-weight: 700;
-      transition: top 0.2s ease;
-    }
-    .skip-link:focus {
-      top: 1rem;
+    /* Subtle dot-grid backdrop */
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 15%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 15%, transparent 80%);
     }
 
-    /* Navigation */
-    .site-nav {
+    /* Floating glass pill navbar (Linear / Raycast style) */
+    .nav-wrap {
       position: sticky;
       top: 0;
-      z-index: 80;
-      background: rgba(12, 12, 17, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--obsidian-line);
+      z-index: 90;
+      padding: 0.9rem var(--gutter) 0;
+      pointer-events: none;
     }
 
-    .nav-inner {
+    .nav-bar {
+      pointer-events: auto;
+      width: min(var(--max-w), 100%);
+      margin-inline: auto;
+      height: 58px;
+      padding: 0 0.75rem 0 1.1rem;
+      border-radius: 999px;
+      background: rgba(11, 11, 17, 0.74);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular), 0 16px 40px -16px rgba(0, 0, 0, 0.75);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
-      min-height: 72px;
+      gap: 1rem;
     }
 
-    .brand-link {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.625rem;
+      gap: 0.55rem;
       font-family: var(--font-display);
-      font-size: 1.375rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--paper);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
     }
 
-    .brand-link img {
-      width: 34px;
-      height: 34px;
+    .brand img {
+      width: 26px;
+      height: 26px;
       object-fit: contain;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.75rem;
+      gap: 0.25rem;
     }
 
     .nav-links a {
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
       font-weight: 500;
-      color: var(--text-on-dark-muted);
-      transition: color 0.2s ease;
-      padding-block: 0.25rem;
+      color: var(--text-secondary);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      transition: color 0.2s ease, background-color 0.2s ease;
     }
 
-    .nav-links a:hover,
-    .nav-links a.is-active {
-      color: var(--paper);
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    .nav-actions {
+    .nav-right {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.5rem;
     }
 
-    .btn-primary {
+    /* Buttons */
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      background: var(--violet-bright);
-      color: #FFFFFF;
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 0.75rem 1.4rem;
       border-radius: 999px;
-      box-shadow: 0 10px 26px -8px rgba(91, 75, 196, 0.55);
-      transition: transform 0.25s var(--ease-expo), background-color 0.2s ease, box-shadow 0.25s var(--ease-expo);
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      transition: transform 0.25s var(--ease), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s var(--ease);
+      white-space: nowrap;
     }
 
-    .btn-primary:hover {
-      background: #8B7DF0;
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px -8px rgba(122, 107, 230, 0.65);
-    }
-
-    .btn-primary:active {
-      transform: translateY(0);
+    .btn-sm {
+      font-size: 0.84rem;
+      padding: 0.52rem 1.05rem;
     }
 
     .btn-lg {
-      padding: 1rem 1.9rem;
-      font-size: 1.05rem;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.6rem;
     }
 
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 1rem 1.65rem;
-      border-radius: 999px;
-      border: 1px solid var(--obsidian-line-strong);
-      color: var(--paper);
+    .btn-pearl {
+      background: #F4F5F8;
+      color: #08080D;
       font-weight: 600;
-      font-size: 1.02rem;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.25s var(--ease-expo);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5), 0 12px 28px -10px rgba(255, 255, 255, 0.35);
     }
 
-    .btn-ghost:hover {
-      background: rgba(244, 240, 226, 0.08);
-      border-color: rgba(244, 240, 226, 0.42);
-      transform: translateY(-2px);
-    }
-
-    .btn-paper {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: var(--paper);
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 1rem 1.9rem;
-      border-radius: 999px;
-      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
-      transition: transform 0.25s var(--ease-expo), background-color 0.2s ease;
-    }
-
-    .btn-paper:hover {
+    .btn-pearl:hover {
       background: #FFFFFF;
-      transform: translateY(-2px);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 34px -10px rgba(255, 255, 255, 0.48);
     }
 
-    .menu-toggle {
+    .btn-violet {
+      background: linear-gradient(180deg, #8376E8 0%, #685BC4 100%);
+      color: #FFFFFF;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 30px -8px rgba(115, 102, 208, 0.65);
+    }
+
+    .btn-violet:hover {
+      background: linear-gradient(180deg, #9185F2 0%, #7366D0 100%);
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 16px 36px -8px rgba(142, 130, 245, 0.78);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--specular);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.085);
+      border-color: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .menu-btn {
       display: none;
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
       align-items: center;
       justify-content: center;
-      border-radius: 12px;
-      border: 1px solid var(--obsidian-line-strong);
-      color: var(--paper);
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
     }
 
-    .mobile-drawer {
+    .mobile-sheet {
+      pointer-events: auto;
       display: none;
-      border-top: 1px solid var(--obsidian-line);
-      background: #101018;
-      padding: 1.25rem var(--gutter) 1.75rem;
+      width: min(var(--max-w), 100%);
+      margin: 0.6rem auto 0;
+      padding: 1rem 1.25rem 1.25rem;
+      border-radius: 24px;
+      background: rgba(12, 12, 19, 0.94);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
     }
 
-    .mobile-drawer.is-open {
+    .mobile-sheet.is-open {
       display: block;
     }
 
-    .mobile-drawer nav {
+    .mobile-sheet nav {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
 
-    .mobile-drawer nav a {
-      padding: 0.75rem 0;
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: var(--paper);
-      border-bottom: 1px solid var(--obsidian-line);
+    .mobile-sheet nav a {
+      padding: 0.75rem 0.25rem;
+      font-size: 0.98rem;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
     }
 
-    /* Hardware phone frame */
-    .device-frame {
+    /* HERO — Opal / Linear / Family Centered Cinema Stage */
+    main {
       position: relative;
-      border-radius: 28px;
-      padding: 9px;
-      background: linear-gradient(155deg, #2A2A3B 0%, #151520 55%, #1E1D2D 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        0 34px 70px -18px rgba(0, 0, 0, 0.72),
-        0 10px 24px -12px rgba(0, 0, 0, 0.5);
+      z-index: 1;
     }
 
-    .device-screen {
-      display: block;
-      width: 100%;
-      border-radius: 20px;
-      overflow: hidden;
-      background: #0A0A0D;
-    }
-
-    .device-screen img {
-      width: 100%;
-      height: auto;
-      cursor: zoom-in;
-      transition: transform 0.5s var(--ease-expo);
-    }
-
-    .device-frame:hover .device-screen img {
-      transform: scale(1.015);
-    }
-
-    /* HERO */
     .hero {
       position: relative;
-      padding-block: clamp(2.25rem, 4.5vw, 3.85rem) clamp(3.25rem, 5.5vw, 4.75rem);
-      background:
-        radial-gradient(62% 58% at 78% 28%, rgba(91, 75, 196, 0.26) 0%, rgba(12, 12, 17, 0) 70%),
-        linear-gradient(180deg, #0C0C11 0%, #101018 100%);
-      border-bottom: 1px solid var(--obsidian-line);
+      padding: clamp(2rem, 4vw, 3.25rem) 0 clamp(3rem, 6vw, 4.75rem);
       overflow: hidden;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: clamp(2.25rem, 4.5vw, 4rem);
+    /* Luminous top horizon glow */
+    .hero-aurora {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1100px, 120vw);
+      height: 620px;
+      background:
+        radial-gradient(ellipse 52% 48% at 50% 44%, rgba(115, 102, 208, 0.34) 0%, rgba(115, 102, 208, 0.08) 46%, transparent 74%);
+      filter: blur(24px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-copy {
+      max-width: 780px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
       align-items: center;
+      gap: 0.55rem;
+      padding: 0.38rem 0.9rem 0.38rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--specular);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #D6D8E4;
+      margin-bottom: 1.75rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 12px rgba(56, 201, 118, 0.85);
     }
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.35rem, 4.9vw, 4.35rem);
-      font-weight: 800;
-      line-height: 1.02;
-      letter-spacing: -0.035em;
-      color: var(--paper);
-      text-wrap: balance;
-      margin-bottom: 1.35rem;
-    }
-
-    .hero-title em {
-      font-family: var(--font-serif);
-      font-style: italic;
+      font-size: clamp(2.35rem, 5.2vw, 4.1rem);
       font-weight: 600;
-      color: var(--violet-soft);
-      letter-spacing: -0.02em;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+      text-wrap: balance;
+      margin-bottom: 1.1rem;
     }
 
-    .hero-lead {
-      font-size: clamp(1.0625rem, 1.45vw, 1.2rem);
-      line-height: 1.58;
-      color: var(--text-on-dark-muted);
-      max-width: 54ch;
-      margin-bottom: 1.85rem;
+    .hero-title span {
+      color: var(--text-secondary);
     }
 
-    .hero-cta-row {
+    .hero-sub {
+      font-size: clamp(1rem, 1.35vw, 1.125rem);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 56ch;
+      margin: 0 auto 1.75rem;
+    }
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.9rem;
-      margin-bottom: 2rem;
-    }
-
-    .hero-facts {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-      padding-top: 1.75rem;
-      border-top: 1px solid var(--obsidian-line);
-      max-width: 600px;
-    }
-
-    .hero-fact-value {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--paper);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.2rem;
-    }
-
-    .hero-fact-desc {
-      font-size: 0.875rem;
-      line-height: 1.45;
-      color: var(--text-on-dark-muted);
-    }
-
-    .hero-stage {
-      position: relative;
-      display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding-block: 0.5rem 1.5rem;
-      min-height: 520px;
+      gap: 0.75rem;
+      margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
     }
 
-    .hero-phone-main {
-      width: min(295px, 76vw);
+    /* Ultra-sleek Titanium Device Frame */
+    .phone {
       position: relative;
-      z-index: 3;
-      transform: translateX(-28px);
+      padding: 5px;
+      border-radius: 34px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 38%, rgba(255, 255, 255, 0.14) 100%);
+      box-shadow:
+        0 40px 80px -20px rgba(0, 0, 0, 0.9),
+        0 12px 30px -10px rgba(0, 0, 0, 0.7);
     }
 
-    .hero-phone-secondary {
-      width: min(225px, 56vw);
+    .phone-screen {
+      border-radius: 29px;
+      overflow: hidden;
+      background: #08080C;
+      border: 1px solid rgba(0, 0, 0, 0.85);
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .phone:hover .phone-screen img {
+      transform: scale(1.018);
+    }
+
+    /* 3-Phone Hero Showcase Stage */
+    .hero-stage-shell {
+      position: relative;
+      max-width: 1040px;
+      margin-inline: auto;
+      border-radius: 32px;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 10%, rgba(115, 102, 208, 0.24) 0%, rgba(115, 102, 208, 0.04) 55%, transparent 80%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.038) 0%, rgba(255, 255, 255, 0.01) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular), 0 40px 90px -30px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    .hero-stage-viewport {
+      position: relative;
+      padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1rem, 3vw, 2.5rem) 0;
+      overflow: hidden;
+      max-height: 540px;
+    }
+
+    /* Bottom soft fade so phones feel embedded like Apple/Linear */
+    .hero-stage-viewport::after {
+      content: "";
       position: absolute;
-      right: max(0px, calc(50% - 255px));
-      top: 56px;
-      z-index: 2;
-      opacity: 0.94;
-      transform: rotate(3.5deg);
-      transition: transform 0.5s var(--ease-expo), opacity 0.3s ease;
+      inset-inline: 0;
+      bottom: 0;
+      height: 110px;
+      background: linear-gradient(180deg, rgba(8, 8, 13, 0) 0%, rgba(8, 8, 13, 0.96) 100%);
+      pointer-events: none;
+      z-index: 4;
     }
 
-    .hero-phone-secondary:hover {
-      transform: rotate(1.5deg) translateY(-6px);
+    .hero-phones {
+      display: grid;
+      grid-template-columns: 0.86fr 1fr 0.86fr;
+      align-items: start;
+      gap: clamp(1rem, 2.6vw, 2.25rem);
+      max-width: 880px;
+      margin-inline: auto;
+    }
+
+    .hero-phone-side {
+      transform: translateY(34px);
+      opacity: 0.88;
+      transition: transform 0.55s var(--ease), opacity 0.35s ease;
+    }
+
+    .hero-phone-side:hover {
+      transform: translateY(16px);
       opacity: 1;
     }
 
-    .hero-caption-strip {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      background: rgba(20, 20, 29, 0.94);
-      border: 1px solid var(--obsidian-line-strong);
-      font-size: 0.8125rem;
-      color: var(--paper);
-      white-space: nowrap;
-      box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.7);
+    .hero-phone-center {
+      position: relative;
+      z-index: 3;
+      transform: translateY(0);
+      transition: transform 0.55s var(--ease);
     }
 
-    .hero-caption-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--emerald);
+    .hero-phone-center:hover {
+      transform: translateY(-8px);
+    }
+
+    .hero-stage-bar {
+      position: relative;
+      z-index: 5;
+      background: rgba(8, 8, 13, 0.94);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 2.25rem;
+      padding: 1.05rem 1.25rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-stage-bar span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hero-stage-bar svg {
+      color: var(--violet-bright);
       flex-shrink: 0;
     }
 
-    /* SECTION 2: INTERACTIVE APP TOUR */
-    .tour-section {
-      background: var(--obsidian-raised);
-      padding-block: clamp(4.5rem, 8vw, 7.5rem);
-      border-bottom: 1px solid var(--obsidian-line);
+    /* SECTION HEADERS */
+    .section {
+      padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
+      position: relative;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.11) 20%, rgba(255, 255, 255, 0.11) 80%, transparent 100%);
     }
 
     .section-head {
-      max-width: 68ch;
-      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+      max-width: 650px;
+      margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+    }
+
+    .section-head-center {
+      margin-inline: auto;
+      text-align: center;
     }
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 4.1vw, 3.35rem);
-      font-weight: 800;
-      line-height: 1.07;
-      letter-spacing: -0.03em;
+      font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
       text-wrap: balance;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
-    .section-subtitle {
-      font-size: 1.125rem;
+    .section-title span {
+      color: var(--text-secondary);
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
       line-height: 1.62;
-      color: var(--text-on-dark-muted);
-      max-width: 60ch;
+      color: var(--text-secondary);
     }
 
-    .tour-layout {
+    /* BENTO GRID (Linear / Raycast / Apple Signature) */
+    .bento-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: clamp(2rem, 5vw, 4.5rem);
-      align-items: start;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.15rem;
     }
 
-    .tour-tabs {
+    .bento-card {
+      position: relative;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.014) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      border-top: 1px solid var(--obsidian-line);
+      transition: border-color 0.3s ease, background-color 0.3s ease;
     }
 
-    .tour-tab {
-      text-align: left;
-      padding: 1.45rem 1.25rem;
-      border-bottom: 1px solid var(--obsidian-line);
-      border-radius: 0;
-      transition: background-color 0.22s ease, padding-left 0.25s var(--ease-expo);
-      display: block;
-      width: 100%;
+    /* Interactive cursor spotlight */
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 0%), rgba(142, 130, 245, 0.13), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .tour-tab:hover {
-      background: rgba(244, 240, 226, 0.035);
+    .bento-card:hover::before {
+      opacity: 1;
     }
 
-    .tour-tab[aria-selected="true"] {
-      background: rgba(122, 107, 230, 0.14);
-      border-bottom-color: rgba(199, 191, 255, 0.32);
+    .bento-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
     }
 
-    .tour-tab-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 0.45rem;
+    .bento-card > * {
+      position: relative;
+      z-index: 1;
     }
 
-    .tour-tab-title {
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+
+    .bento-pad {
+      padding: clamp(1.5rem, 2.8vw, 2.2rem);
+    }
+
+    .bento-title {
       font-family: var(--font-display);
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--paper);
+      font-size: clamp(1.3rem, 2vw, 1.6rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin-bottom: 0.55rem;
     }
 
-    .tour-tab-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--violet-soft);
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      border: 1px solid rgba(199, 191, 255, 0.26);
-      white-space: nowrap;
-    }
-
-    .tour-tab-body {
-      font-size: 0.98rem;
+    .bento-text {
+      font-size: 0.96rem;
       line-height: 1.58;
-      color: var(--text-on-dark-muted);
-      max-width: 54ch;
+      color: var(--text-secondary);
+      max-width: 52ch;
     }
 
-    .tour-tab[aria-selected="true"] .tour-tab-body {
-      color: #E2DDF0;
-    }
-
-    .tour-note {
+    .bento-note {
       margin-top: 0.75rem;
-      font-size: 0.875rem;
-      color: var(--violet-soft);
+      font-size: 0.84rem;
+      color: var(--text-muted);
       line-height: 1.5;
     }
 
-    .tour-note a {
+    .bento-note a {
+      color: var(--violet-bright);
       text-decoration: underline;
-      text-underline-offset: 4px;
+      text-underline-offset: 3px;
     }
 
-    .tour-stage {
-      position: sticky;
-      top: 96px;
-      background: #0D0D14;
-      border: 1px solid var(--obsidian-line);
-      border-radius: 28px;
-      padding: clamp(1.5rem, 3vw, 2.5rem);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.25rem;
+    /* Segmented control inside bento cards (macOS / Linear tactile toggle) */
+    .seg-control {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      margin-top: 1.25rem;
     }
 
-    .tour-phones {
+    .seg-btn {
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Visual compartments inside Bento cards */
+    .bento-visual {
+      margin-top: auto;
+      padding: 1.25rem clamp(1.25rem, 2.5vw, 2rem) 0;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      gap: 1.25rem;
-      width: 100%;
+      align-items: flex-end;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
     }
 
-    .tour-phones .device-frame {
-      width: min(275px, 100%);
-      transition: opacity 0.3s ease, transform 0.45s var(--ease-expo);
+    .bento-visual::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 54px;
+      background: linear-gradient(180deg, rgba(10, 10, 16, 0) 0%, rgba(10, 10, 16, 0.94) 100%);
+      pointer-events: none;
+      z-index: 3;
     }
 
-    .tour-phones.is-duo .device-frame {
-      width: min(230px, 47%);
+    .bento-phone-single {
+      width: min(265px, 78%);
+      margin-bottom: -44px;
     }
 
-    .tour-phones.is-duo .device-frame:nth-child(2) {
-      margin-top: 1.75rem;
+    .bento-phone-duo {
+      width: min(210px, 46%);
+      margin-bottom: -56px;
     }
 
-    .tour-stage-meta {
-      width: 100%;
+    .bento-phone-duo:nth-child(2) {
+      transform: translateY(22px);
+    }
+
+    /* Profile Studio inside Bento Card */
+    .bento-profile-studio {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, color-mix(in srgb, var(--studio-accent) 24%, transparent) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.014) 100%);
+      transition: background 0.4s ease, border-color 0.3s ease;
+    }
+
+    .swatch-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.2s var(--ease), border-color 0.2s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.14);
+    }
+
+    .swatch-btn[aria-pressed="true"] {
+      border-color: #FFFFFF;
+      transform: scale(1.14);
+      box-shadow: 0 0 0 3px rgba(5, 5, 8, 0.9), 0 0 0 4.5px rgba(255, 255, 255, 0.55);
+    }
+
+    .swatch-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-left: 0.3rem;
+    }
+
+    /* GOVERNANCE SPOTLIGHT SECTION */
+    .gov-shell {
+      position: relative;
+      border-radius: 32px;
+      padding: clamp(2rem, 5vw, 4rem);
+      background:
+        radial-gradient(ellipse 65% 75% at 80% 50%, rgba(115, 102, 208, 0.26) 0%, rgba(115, 102, 208, 0.04) 55%, transparent 78%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.012) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .quorum-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .quorum-box {
+      padding: 1rem 1.1rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid var(--border);
+    }
+
+    .quorum-val {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.35rem;
+    }
+
+    .quorum-val.is-green {
+      color: var(--emerald);
+    }
+
+    .quorum-val.is-violet {
+      color: var(--violet-bright);
+    }
+
+    .quorum-desc {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .gov-phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .gov-phone-wrap .phone {
+      width: min(295px, 82vw);
+    }
+
+    /* 16+ ECA + VOICES */
+    .trust-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 1.15rem;
+      margin-bottom: clamp(4rem, 7vw, 6rem);
+    }
+
+    .eca-card {
+      border-radius: 26px;
+      padding: clamp(1.75rem, 3.2vw, 2.5rem);
+      background: linear-gradient(155deg, rgba(115, 102, 208, 0.14) 0%, rgba(255, 255, 255, 0.02) 60%);
+      border: 1px solid rgba(142, 130, 245, 0.24);
+      box-shadow: var(--specular);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .eca-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--obsidian-line);
-      font-size: 0.875rem;
-      color: var(--text-on-dark-muted);
     }
 
-    .zoom-hint {
+    .age-chip {
+      font-family: var(--font-mono);
+      font-size: 2.25rem;
+      font-weight: 500;
+      color: #FFFFFF;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .store-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      color: var(--violet-soft);
-      font-weight: 600;
-      font-size: 0.8125rem;
-      white-space: nowrap;
-      flex-shrink: 0;
+      gap: 0.45rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      color: #D7D9E6;
     }
 
-    /* SECTION 3: CUSTOMIZABLE PROFILES STUDIO */
-    .profiles-section {
-      background: var(--obsidian);
-      padding-block: clamp(4.5rem, 8vw, 7.5rem);
-      border-bottom: 1px solid var(--obsidian-line);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .profiles-section::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(50% 60% at 24% 55%, color-mix(in srgb, var(--studio-accent) 22%, transparent) 0%, transparent 72%);
-      pointer-events: none;
-      transition: background 0.45s ease;
-    }
-
-    .profiles-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      gap: clamp(2.5rem, 5vw, 5rem);
-      align-items: center;
-    }
-
-    .profile-stage {
+    .eca-checks {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 1.25rem;
-    }
-
-    .profile-stage .device-frame {
-      width: min(315px, 84vw);
-      border-color: color-mix(in srgb, var(--studio-accent) 48%, rgba(255, 255, 255, 0.12));
-      box-shadow:
-        0 34px 72px -18px rgba(0, 0, 0, 0.78),
-        0 18px 42px -18px color-mix(in srgb, var(--studio-accent) 35%, transparent);
-      transition: border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .profile-mode-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .mode-pill {
-      padding: 0.62rem 1.15rem;
-      border-radius: 999px;
-      border: 1px solid var(--obsidian-line-strong);
-      color: var(--text-on-dark-muted);
-      font-weight: 600;
-      font-size: 0.9375rem;
-      transition: all 0.22s ease;
-    }
-
-    .mode-pill:hover {
-      color: var(--paper);
-      border-color: rgba(244, 240, 226, 0.4);
-    }
-
-    .mode-pill[aria-pressed="true"] {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--paper);
-    }
-
-    .profile-detail-box {
-      padding: 1.5rem 0;
-      border-top: 1px solid var(--obsidian-line);
-      border-bottom: 1px solid var(--obsidian-line);
-      margin-bottom: 1.75rem;
-    }
-
-    .profile-detail-title {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--paper);
-      margin-bottom: 0.5rem;
-    }
-
-    .profile-detail-desc {
-      color: var(--text-on-dark-muted);
-      max-width: 54ch;
-    }
-
-    .swatch-strip-label {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text-on-dark-muted);
-      margin-bottom: 0.75rem;
-      display: block;
-    }
-
-    .swatch-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .color-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      transition: transform 0.2s var(--ease-expo), border-color 0.2s ease;
-      position: relative;
-    }
-
-    .color-dot:hover {
-      transform: scale(1.12);
-    }
-
-    .color-dot[aria-pressed="true"] {
-      border-color: #FFFFFF;
-      transform: scale(1.14);
-      box-shadow: 0 0 0 3px rgba(12, 12, 17, 0.9), 0 0 0 5px rgba(255, 255, 255, 0.65);
-    }
-
-    /* SECTION 4: FULL-BLEED SOUL VIOLET GOVERNANCE */
-    .governance-section {
-      background: var(--violet);
-      color: var(--text-on-violet);
-      padding-block: clamp(5rem, 9vw, 8.5rem);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .governance-section::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(55% 70% at 88% 15%, rgba(255, 255, 255, 0.12) 0%, transparent 65%);
-      pointer-events: none;
-    }
-
-    .governance-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: clamp(2.5rem, 5vw, 5rem);
-      align-items: center;
-    }
-
-    .governance-section .section-title {
-      color: var(--text-on-violet);
-      font-size: clamp(2.2rem, 4.4vw, 3.65rem);
-    }
-
-    .governance-copy {
-      font-size: 1.125rem;
-      line-height: 1.65;
-      color: var(--text-on-violet-muted);
-      max-width: 56ch;
-      margin-bottom: 1.25rem;
-    }
-
-    .quorum-ledger {
-      margin-top: 2.25rem;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-      padding-top: 1.75rem;
-      border-top: 1px solid rgba(250, 248, 242, 0.24);
-    }
-
-    .quorum-num {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 3.2vw, 2.75rem);
-      font-weight: 800;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-      color: #FFFFFF;
-      margin-bottom: 0.45rem;
-    }
-
-    .quorum-label {
-      font-size: 0.9rem;
-      line-height: 1.45;
-      color: var(--text-on-violet-muted);
-    }
-
-    .governance-visual {
-      display: flex;
-      justify-content: center;
-    }
-
-    .governance-visual .device-frame {
-      width: min(310px, 84vw);
-      background: linear-gradient(155deg, #241C5A 0%, #110F1D 60%, #1D1844 100%);
-      border-color: rgba(250, 248, 242, 0.22);
-      box-shadow: 0 38px 72px -16px rgba(24, 16, 68, 0.68);
-    }
-
-    /* SECTION 5: ARCHIVAL PAPER BAND — 16+ ECA & REAL VOICES */
-    .paper-section {
-      background: var(--paper);
-      color: var(--ink);
-      padding-block: clamp(5rem, 9vw, 8.5rem);
-      color-scheme: light;
-    }
-
-    .eca-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-      gap: clamp(2rem, 5vw, 4.5rem);
-      align-items: start;
-      padding-bottom: clamp(4rem, 7vw, 6rem);
-      border-bottom: 1px solid var(--ink-line);
-    }
-
-    .eca-badge-block {
-      background: var(--ink);
-      color: var(--paper);
-      border-radius: 26px;
-      padding: clamp(2rem, 3.5vw, 2.75rem);
-    }
-
-    .eca-age-mark {
-      font-family: var(--font-display);
-      font-size: clamp(3.5rem, 6vw, 5rem);
-      font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-      color: var(--violet-soft);
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 1rem;
-    }
-
-    .eca-badge-block h3 {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--paper);
-      margin-bottom: 0.75rem;
-    }
-
-    .eca-badge-block p {
-      font-size: 0.98rem;
-      line-height: 1.6;
-      color: var(--text-on-dark-muted);
-    }
-
-    .eca-meta-row {
-      margin-top: 1.5rem;
+      gap: 0.7rem;
       padding-top: 1.25rem;
-      border-top: 1px solid rgba(244, 240, 226, 0.14);
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      font-size: 0.9rem;
-      color: var(--paper);
+      border-top: 1px solid var(--border);
     }
 
-    .eca-meta-item {
+    .eca-check {
       display: flex;
       align-items: flex-start;
-      gap: 0.6rem;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: #D7D9E6;
     }
 
-    .eca-meta-item svg {
+    .eca-check svg {
+      color: var(--emerald);
       flex-shrink: 0;
       margin-top: 3px;
-      color: var(--violet-soft);
     }
 
-    .paper-section .section-title {
-      color: var(--ink);
-    }
-
-    .eca-text p {
-      font-size: 1.125rem;
-      line-height: 1.68;
-      color: var(--ink-soft);
-      max-width: 60ch;
-      margin-bottom: 1.2rem;
-    }
-
-    .eca-text p:last-child {
-      margin-bottom: 0;
-    }
-
-    .eca-text strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    /* Voices inside paper band */
-    .voices-wrap {
-      padding-top: clamp(4rem, 7vw, 6rem);
-    }
-
-    .voices-header {
+    .eca-story {
+      border-radius: 26px;
+      padding: clamp(1.75rem, 3.2vw, 2.5rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular);
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1.5rem;
-      margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
     }
 
-    .voices-header p {
-      max-width: 44ch;
-      color: var(--ink-soft);
-      font-size: 1.05rem;
+    .eca-story p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.65;
     }
 
-    .voices-list {
+    .eca-story strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Voices grid */
+    .voices-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(1.75rem, 3vw, 2.75rem);
+      gap: 1.15rem;
     }
 
-    .voice-item {
-      padding-top: 1.5rem;
-      border-top: 2px solid var(--ink);
+    .voice-card {
+      border-radius: 24px;
+      padding: clamp(1.5rem, 2.5vw, 2rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 1.75rem;
+      transition: border-color 0.25s ease, transform 0.35s var(--ease);
     }
 
-    .voice-quote {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.2rem;
-      line-height: 1.58;
-      color: var(--ink);
+    .voice-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
     }
 
-    .voice-author {
+    .voice-text {
+      font-size: 0.98rem;
+      line-height: 1.66;
+      color: #DCDFE9;
+    }
+
+    .voice-meta {
       display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .voice-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(115, 102, 208, 0.22);
+      border: 1px solid rgba(142, 130, 245, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #E3DEFF;
+      flex-shrink: 0;
     }
 
     .voice-name {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.25;
     }
 
     .voice-role {
-      font-size: 0.875rem;
-      color: var(--ink-soft);
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
-    /* SECTION 6: CLOSING CTA */
-    .closing-section {
+    /* FINAL CTA */
+    .cta-section {
+      padding-block: clamp(4.5rem, 8vw, 7rem) clamp(5rem, 9vw, 8rem);
+    }
+
+    .cta-card {
+      position: relative;
+      border-radius: 34px;
+      padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3.5rem);
+      text-align: center;
       background:
-        radial-gradient(65% 75% at 50% 100%, rgba(91, 75, 196, 0.34) 0%, rgba(12, 12, 17, 0) 70%),
-        var(--obsidian);
-      padding-block: clamp(5rem, 9vw, 8rem);
-      border-top: 1px solid var(--obsidian-line);
+        radial-gradient(ellipse 65% 80% at 50% 100%, rgba(115, 102, 208, 0.35) 0%, rgba(115, 102, 208, 0.06) 52%, transparent 80%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.012) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--specular), 0 40px 90px -30px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
     }
 
-    .closing-inner {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: center;
+    .cta-mascot {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 1.6rem;
+      padding: 12px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--specular), 0 18px 40px -12px rgba(115, 102, 208, 0.5);
     }
 
-    .closing-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
-      font-weight: 800;
-      line-height: 1.03;
-      letter-spacing: -0.035em;
-      color: var(--paper);
-      margin-bottom: 1.25rem;
-      text-wrap: balance;
-    }
-
-    .closing-title em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 600;
-      color: var(--violet-soft);
-    }
-
-    .closing-desc {
-      font-size: 1.15rem;
-      line-height: 1.62;
-      color: var(--text-on-dark-muted);
-      max-width: 50ch;
-      margin-bottom: 2.25rem;
-    }
-
-    .closing-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-    }
-
-    .closing-mascot-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .closing-mascot-card {
-      width: min(320px, 75vw);
-      aspect-ratio: 1;
-      border-radius: 36px;
-      background: linear-gradient(160deg, rgba(122, 107, 230, 0.22) 0%, rgba(20, 20, 29, 0.9) 100%);
-      border: 1px solid rgba(199, 191, 255, 0.24);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2.5rem;
-      box-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.7);
-    }
-
-    .closing-mascot-card img {
+    .cta-mascot img {
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
 
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
+      max-width: 18ch;
+      margin: 0 auto 1.1rem;
+      text-wrap: balance;
+    }
+
+    .cta-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin: 0 auto 2.2rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
     /* FOOTER */
     .site-footer {
-      background: #09090D;
-      border-top: 1px solid var(--obsidian-line);
-      padding-block: 3rem 3.5rem;
+      border-top: 1px solid var(--border);
+      padding-block: 2.5rem 3.25rem;
+      background: #040407;
     }
 
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 2rem;
+      align-items: center;
+      gap: 1.5rem;
     }
 
-    .footer-brand {
+    .footer-left {
       display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .footer-brand-name {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--paper);
-    }
-
-    .footer-note {
+      align-items: center;
+      gap: 0.85rem;
       font-size: 0.875rem;
-      color: var(--text-on-dark-muted);
+      color: var(--text-muted);
+    }
+
+    .footer-left strong {
+      font-family: var(--font-display);
+      color: var(--text);
+      font-weight: 600;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem 1.6rem;
-      max-width: 680px;
+      gap: 0.65rem 1.4rem;
     }
 
     .footer-links a {
-      font-size: 0.92rem;
-      color: var(--text-on-dark-muted);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
       transition: color 0.2s ease;
     }
 
     .footer-links a:hover {
-      color: var(--paper);
-      text-decoration: underline;
-      text-underline-offset: 4px;
+      color: #FFFFFF;
     }
 
     /* LIGHTBOX */
@@ -1131,8 +1078,8 @@
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-      background: rgba(7, 7, 11, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(4, 4, 8, 0.9);
+      backdrop-filter: blur(12px);
       cursor: zoom-out;
     }
 
@@ -1141,11 +1088,11 @@
     }
 
     .lightbox-img {
-      max-width: min(92vw, 460px);
+      max-width: min(92vw, 440px);
       max-height: 88vh;
-      border-radius: 20px;
+      border-radius: 26px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.85);
       object-fit: contain;
     }
 
@@ -1153,20 +1100,19 @@
       position: fixed;
       top: 1.25rem;
       right: 1.25rem;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 999px;
-      background: rgba(244, 240, 226, 0.14);
-      border: 1px solid rgba(244, 240, 226, 0.28);
-      color: var(--paper);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
     }
 
     .lightbox-close:hover {
-      background: rgba(244, 240, 226, 0.24);
+      background: rgba(255, 255, 255, 0.16);
     }
 
     /* RESPONSIVE */
@@ -1176,124 +1122,70 @@
         display: none;
       }
 
-      .menu-toggle {
+      .menu-btn {
         display: inline-flex;
       }
 
-      .hero-grid,
-      .tour-layout,
-      .profiles-grid,
-      .governance-grid,
-      .eca-grid,
-      .closing-inner {
+      .col-7, .col-5, .col-6 {
+        grid-column: span 12;
+      }
+
+      .gov-shell,
+      .trust-row,
+      .voices-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero-stage {
-        min-height: 460px;
-        margin-top: 0.5rem;
-      }
-
-      .hero-phone-main {
-        transform: translateX(-22px);
-      }
-
-      .hero-phone-secondary {
-        right: max(8px, calc(50% - 210px));
-        top: 46px;
-      }
-
-      .tour-stage {
-        position: static;
+      .gov-phone-wrap {
         order: -1;
-      }
-
-      .profiles-grid .profile-stage {
-        order: -1;
-      }
-
-      .voices-list {
-        grid-template-columns: 1fr;
-        gap: 2.25rem;
-      }
-
-      .closing-mascot-wrap {
-        order: -1;
-      }
-
-      .closing-mascot-card {
-        width: 210px;
-        padding: 1.75rem;
       }
     }
 
-    @media (max-width: 600px) {
-      .hero-facts {
+    @media (max-width: 640px) {
+      .hero-phones {
         grid-template-columns: 1fr;
-        gap: 1rem;
+        max-width: 260px;
       }
 
-      .quorum-ledger {
-        grid-template-columns: 1fr;
-        gap: 1.4rem;
+      .hero-phone-side {
+        display: none;
       }
 
-      .hero-stage {
-        min-height: 400px;
+      .hero-phone-center {
+        transform: translateY(10px);
       }
 
-      .hero-phone-main {
-        width: 230px;
-        transform: translateX(-18px);
-      }
-
-      .hero-phone-secondary {
-        width: 170px;
-        right: max(4px, calc(50% - 172px));
-        top: 38px;
-      }
-
-      .hero-cta-row,
-      .closing-actions {
+      .hero-actions,
+      .cta-actions {
         flex-direction: column;
         align-items: stretch;
       }
 
-      .hero-cta-row a,
-      .closing-actions a {
+      .hero-actions .btn,
+      .cta-actions .btn {
         width: 100%;
       }
 
-      .tour-phones.is-duo {
-        flex-direction: column;
-        align-items: center;
+      .quorum-grid {
+        grid-template-columns: 1fr;
       }
 
-      .tour-phones.is-duo .device-frame {
-        width: min(260px, 84vw);
+      .bento-phone-single {
+        width: min(240px, 82%);
       }
 
-      .tour-phones.is-duo .device-frame:nth-child(2) {
-        margin-top: 0;
+      .bento-phone-duo {
+        width: min(175px, 47%);
       }
 
-      .tour-stage-meta {
+      .eca-top {
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.5rem;
-      }
-
-      .hero-caption-strip {
-        max-width: calc(100% - 1rem);
-        white-space: normal;
-        text-align: center;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+      html { scroll-behavior: auto; }
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
@@ -1302,17 +1194,17 @@
   </style>
 </head>
 <body>
-  <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
+  <div class="ambient-grid" aria-hidden="true"></div>
 
-  <header class="site-nav">
-    <div class="container nav-inner">
-      <a href="v2.html" class="brand-link" aria-label="Soul - Início">
-        <img src="imgs/backgroundless.png" alt="" width="34" height="34" />
+  <div class="nav-wrap">
+    <header class="nav-bar">
+      <a href="v2.html" class="brand" aria-label="Soul - Início">
+        <img src="imgs/backgroundless.png" alt="" width="26" height="26" />
         <span>Soul</span>
       </a>
 
       <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#app-tour">O aplicativo</a>
+        <a href="#recursos">Recursos</a>
         <a href="#perfis">Perfis</a>
         <a href="#votacao">Votação</a>
         <a href="#eca">16+ e ECA</a>
@@ -1320,359 +1212,385 @@
         <a href="termos.html">Políticas</a>
       </nav>
 
-      <div class="nav-actions">
-        <a href="https://forms.gle/5RBuByJqcdp2EkHt8" class="btn-primary nav-desktop-cta" target="_blank" rel="noopener noreferrer">
+      <div class="nav-right">
+        <a href="https://forms.gle/5RBuByJqcdp2EkHt8" class="btn btn-pearl btn-sm nav-desktop-cta" target="_blank" rel="noopener noreferrer">
           Participar do Beta
         </a>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-sheet" aria-label="Abrir menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
           </svg>
         </button>
       </div>
-    </div>
+    </header>
 
-    <div class="mobile-drawer" id="mobile-drawer">
+    <div class="mobile-sheet" id="mobile-sheet">
       <nav aria-label="Menu mobile">
-        <a href="#app-tour">O aplicativo</a>
+        <a href="#recursos">Recursos</a>
         <a href="#perfis">Perfis personalizáveis</a>
         <a href="#votacao">Votação comunitária</a>
-        <a href="#eca">Compromisso 16+ e ECA</a>
+        <a href="#eca">16+ e ECA</a>
         <a href="filosofia.html">Filosofia</a>
         <a href="termos.html">Políticas</a>
       </nav>
-      <a href="https://forms.gle/5RBuByJqcdp2EkHt8" class="btn-primary btn-lg" style="width: 100%;" target="_blank" rel="noopener noreferrer">
+      <a href="https://forms.gle/5RBuByJqcdp2EkHt8" class="btn btn-pearl btn-lg" style="width: 100%;" target="_blank" rel="noopener noreferrer">
         Participar do Beta
       </a>
     </div>
-  </header>
+  </div>
 
-  <main id="conteudo">
+  <main>
     <!-- HERO -->
     <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div>
-          <h1 class="hero-title">
-            Rede social brasileira, <em>sem algoritmo</em> mandando no que você vê.
-          </h1>
-          <p class="hero-lead">
-            No Soul, a linha do tempo segue a hora em que seus amigos postaram. Sem monopólio do Vale do Silício cortando seu alcance, sem feed lotado de texto sintético de IA e com as regras decididas por quem usa o app todo dia.
-          </p>
-          <div class="hero-cta-row">
-            <a href="https://forms.gle/5RBuByJqcdp2EkHt8" class="btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
-              Participar do Beta
-            </a>
-            <a href="#app-tour" class="btn-ghost">
-              Ver o app por dentro
-            </a>
-          </div>
-          <div class="hero-facts">
-            <div>
-              <div class="hero-fact-value">Ordem real</div>
-              <p class="hero-fact-desc">Quem você segue aparece na hora em que publicou.</p>
-            </div>
-            <div>
-              <div class="hero-fact-value">Feito no Brasil</div>
-              <p class="hero-fact-desc">Soberania digital fora do controle das Big Techs.</p>
-            </div>
-            <div>
-              <div class="hero-fact-value">Acesso 16+</div>
-              <p class="hero-fact-desc">Idade checada pelas lojas, sem enviar documentos ao Soul.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-stage">
-          <figure class="device-frame hero-phone-main">
-            <div class="device-screen">
-              <img src="imgs/TL.png" alt="Tela da linha do tempo cronológica do aplicativo Soul" loading="eager" />
-            </div>
-          </figure>
-          <figure class="device-frame hero-phone-secondary">
-            <div class="device-screen">
-              <img src="imgs/Artistico.png" alt="Perfil no modo Artistas do aplicativo Soul exibindo galeria de fotos brasileiras" loading="eager" />
-            </div>
-          </figure>
-          <div class="hero-caption-strip">
-            <span class="hero-caption-dot" aria-hidden="true"></span>
-            <span>Telas reais do Beta. Toque para ampliar</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE APP TOUR -->
-    <section class="tour-section" id="app-tour">
+      <div class="hero-aurora" aria-hidden="true"></div>
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Veja como o Soul funciona no dia a dia</h2>
-          <p class="section-subtitle">
-            Sem telas poluídas de anúncio forçado ou botões brigando pela sua atenção. Escolha cada área abaixo para abrir os prints reais do aplicativo.
-          </p>
-        </div>
-
-        <div class="tour-layout">
-          <div class="tour-tabs" role="tablist" aria-label="Recursos do aplicativo Soul">
-            <button type="button" class="tour-tab" role="tab" aria-selected="true" data-tour="timeline">
-              <div class="tour-tab-head">
-                <span class="tour-tab-title">Linha do tempo cronológica</span>
-                <span class="tour-tab-tag">Sem corte de alcance</span>
-              </div>
-              <p class="tour-tab-body">
-                Você abre o app e vê o que quem você segue publicou, na ordem em que saiu. Nenhum algoritmo estrangeiro decide esconder um post porque dá menos clique ou incomoda um interesse comercial.
-              </p>
-            </button>
-
-            <button type="button" class="tour-tab" role="tab" aria-selected="false" data-tour="notinhas">
-              <div class="tour-tab-head">
-                <span class="tour-tab-title">Notinhas e fios</span>
-                <span class="tour-tab-tag">Texto aberto</span>
-              </div>
-              <p class="tour-tab-body">
-                Um espaço separado para escrever o que pensa, citar trechos com contexto e puxar conversas longas com a comunidade. Respeito vem antes de engajamento barato.
-              </p>
-            </button>
-
-            <button type="button" class="tour-tab" role="tab" aria-selected="false" data-tour="videos">
-              <div class="tour-tab-head">
-                <span class="tour-tab-title">Vídeos com a tela limpa</span>
-                <span class="tour-tab-tag">Em testes</span>
-              </div>
-              <p class="tour-tab-body">
-                Seus vídeos ocupam a tela quase sem interface por cima, para a sua arte aparecer inteira e sem poluição visual.
-              </p>
-              <p class="tour-note">
-                O suporte a vídeo ainda está em fase de testes no Beta e pode apresentar instabilidades.
-              </p>
-            </button>
-
-            <button type="button" class="tour-tab" role="tab" aria-selected="false" data-tour="mensagens">
-              <div class="tour-tab-head">
-                <span class="tour-tab-title">Mensagens privadas</span>
-                <span class="tour-tab-tag">Criptografia</span>
-              </div>
-              <p class="tour-tab-body">
-                Conversas diretas com criptografia que pertencem apenas a quem participa. Grupos já estão em desenvolvimento.
-              </p>
-              <p class="tour-note">
-                Denúncias feitas dentro de uma conversa são arquivadas para investigação e não são repassadas a terceiros. Veja detalhes na <a href="privacidade.html">política de privacidade</a>.
-              </p>
-            </button>
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Beta aberto no Brasil</span>
           </div>
 
-          <div class="tour-stage" aria-live="polite">
-            <div class="tour-phones" id="tour-phones">
-              <figure class="device-frame">
-                <div class="device-screen">
-                  <img src="imgs/TL.png" alt="Linha do tempo cronológica no aplicativo Soul" />
+          <h1 class="hero-title">
+            Rede social brasileira.<br />
+            <span>Sem algoritmo mandando no seu feed.</span>
+          </h1>
+
+          <p class="hero-sub">
+            A linha do tempo segue a ordem em que seus amigos postaram. Sem corte de alcance decidido por Big Techs, sem enxurrada de conteúdo sintético de IA e com as regras votadas dentro do app.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://forms.gle/5RBuByJqcdp2EkHt8" class="btn btn-violet btn-lg" target="_blank" rel="noopener noreferrer">
+              Participar do Beta
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#recursos" class="btn btn-glass btn-lg">
+              Explorar o aplicativo
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stage-shell">
+          <div class="hero-stage-viewport">
+            <div class="hero-phones">
+              <figure class="phone hero-phone-side">
+                <div class="phone-screen">
+                  <img src="imgs/Artistico.png" alt="Perfil personalizável no modo Artistas no aplicativo Soul" loading="eager" />
+                </div>
+              </figure>
+
+              <figure class="phone hero-phone-center">
+                <div class="phone-screen">
+                  <img src="imgs/TL.png" alt="Linha do tempo cronológica real do aplicativo Soul" loading="eager" />
+                </div>
+              </figure>
+
+              <figure class="phone hero-phone-side">
+                <div class="phone-screen">
+                  <img src="imgs/Vote.png" alt="Tela de votação comunitária dentro do aplicativo Soul" loading="eager" />
                 </div>
               </figure>
             </div>
-            <div class="tour-stage-meta">
-              <span id="tour-caption">Linha do tempo: ordem cronológica pura e busca por tags</span>
-              <span class="zoom-hint">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="11" cy="11" r="7"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  <line x1="11" y1="8" x2="11" y2="14"></line>
-                  <line x1="8" y1="11" x2="14" y2="11"></line>
-                </svg>
-                Clique no print para ampliar
-              </span>
-            </div>
+          </div>
+
+          <div class="hero-stage-bar">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>
+              Linha do tempo cronológica pura
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              Verificação 16+ sem envio de documentos
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              Clique em qualquer print para ampliar
+            </span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CUSTOMIZABLE PROFILES STUDIO -->
-    <section class="profiles-section" id="perfis">
-      <div class="container profiles-grid">
-        <div class="profile-stage">
-          <figure class="device-frame">
-            <div class="device-screen">
-              <img id="profile-img" src="imgs/Artistico.png" alt="Perfil no modo Artistas do aplicativo Soul" />
-            </div>
-          </figure>
-          <span class="zoom-hint">Toque na tela acima para ver o print em tamanho maior</span>
-        </div>
+    <div class="section-divider" aria-hidden="true"></div>
 
-        <div>
-          <h2 class="section-title">Seu perfil não precisa ser igual ao de todo mundo</h2>
-          <p class="section-subtitle" style="margin-bottom: 1.75rem;">
-            Escolha o formato que combina com o que você publica e mude a cor de destaque direto no aplicativo, sem precisar preencher espaços vazios para manter a grade bonita.
-          </p>
-
-          <div class="profile-mode-bar" role="group" aria-label="Modos de layout do perfil">
-            <button type="button" class="mode-pill" aria-pressed="true" data-profile="artistas">Artistas</button>
-            <button type="button" class="mode-pill" aria-pressed="false" data-profile="criativo">Criativo</button>
-            <button type="button" class="mode-pill" aria-pressed="false" data-profile="padrao">Padrão</button>
-            <button type="button" class="mode-pill" aria-pressed="false" data-profile="editar">Cores e bio</button>
-          </div>
-
-          <div class="profile-detail-box" aria-live="polite">
-            <h3 class="profile-detail-title" id="profile-title">Modo Artistas</h3>
-            <p class="profile-detail-desc" id="profile-desc">
-              Uma grade dinâmica que dá espaço real para fotos, ilustrações e séries visuais em formatos diferentes, sem obrigar você a cortar tudo em quadrados iguais.
-            </p>
-          </div>
-
-          <span class="swatch-strip-label">Teste a cor de destaque do perfil (como no editor do Soul):</span>
-          <div class="swatch-row" role="group" aria-label="Cor de destaque do perfil">
-            <button type="button" class="color-dot" aria-pressed="true" aria-label="Roxo Soul" data-accent="#7A6BE6" style="background: #7A6BE6;"></button>
-            <button type="button" class="color-dot" aria-pressed="false" aria-label="Verde Mata" data-accent="#1F9D7A" style="background: #1F9D7A;"></button>
-            <button type="button" class="color-dot" aria-pressed="false" aria-label="Azul Céu" data-accent="#2B8AE2" style="background: #2B8AE2;"></button>
-            <button type="button" class="color-dot" aria-pressed="false" aria-label="Ocre Sol" data-accent="#D99B26" style="background: #D99B26;"></button>
-            <button type="button" class="color-dot" aria-pressed="false" aria-label="Coral Vivo" data-accent="#E8533F" style="background: #E8533F;"></button>
-            <button type="button" class="color-dot" aria-pressed="false" aria-label="Magenta" data-accent="#D63B7A" style="background: #D63B7A;"></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FULL-BLEED VIOLET: COMMUNITY GOVERNANCE -->
-    <section class="governance-section" id="votacao">
-      <div class="container governance-grid">
-        <div>
-          <h2 class="section-title">Quem usa o Soul decide o que entra no aplicativo</h2>
-          <p class="governance-copy">
-            Em vez de executivos distantes mudando a rede da noite para o dia, novas funções e regras passam por votação aberta dentro do próprio app.
-          </p>
-          <p class="governance-copy">
-            Para barrar bots, contas descartáveis e campanhas de spam, votam contas confiáveis de pessoas que participam da rede com frequência. Nenhuma mudança entra no ar sem apoio real da comunidade.
-          </p>
-
-          <div class="quorum-ledger">
-            <div>
-              <div class="quorum-num">60%</div>
-              <p class="quorum-label">mínimo de votos favoráveis para aprovar uma proposta</p>
-            </div>
-            <div>
-              <div class="quorum-num">10%</div>
-              <p class="quorum-label">dos usuários ativos da rede como quórum mínimo</p>
-            </div>
-            <div>
-              <div class="quorum-num">100%</div>
-              <p class="quorum-label">das votações abertas dentro do app para contas confiáveis</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="governance-visual">
-          <figure class="device-frame">
-            <div class="device-screen">
-              <img src="imgs/Vote.png" alt="Tela de votação comunitária dentro do aplicativo Soul" />
-            </div>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ARCHIVAL PAPER BAND: 16+ ECA & REAL VOICES -->
-    <section class="paper-section" id="eca">
+    <!-- BENTO GRID: RECURSOS & PERFIS -->
+    <section class="section" id="recursos">
       <div class="container">
-        <div class="eca-grid">
-          <div class="eca-badge-block">
-            <div class="eca-age-mark">16+</div>
-            <h3>Verificação oficial pelas lojas</h3>
-            <p>
-              Usamos a checagem de idade oficial do Google e da Apple para confirmar a faixa etária sem pedir nem guardar foto de documento pessoal nos nossos servidores.
-            </p>
-            <div class="eca-meta-row">
-              <div class="eca-meta-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg>
-                <span>Google Age Verification e lojas oficiais</span>
+        <div class="section-head">
+          <h2 class="section-title">
+            Feito para conversar e criar.<br />
+            <span>Sem poluição disputando sua tela.</span>
+          </h2>
+          <p class="section-desc">
+            Cada área do Soul foi desenhada para deixar o conteúdo das pessoas respirar. Teste as abas e os modos de perfil direto abaixo.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- CARD 1: TIMELINE & NOTINHAS (7 cols) -->
+          <article class="bento-card col-7">
+            <div class="bento-pad">
+              <h3 class="bento-title" id="feed-title">Linha do tempo cronológica</h3>
+              <p class="bento-text" id="feed-desc">
+                Quem você segue posta e aparece na hora. Sem corte artificial de alcance, sem anúncio empurrado no meio e sem feed inundado de texto gerado por IA.
+              </p>
+              <div class="seg-control" role="group" aria-label="Alternar entre Linha do tempo e Notinhas">
+                <button type="button" class="seg-btn" aria-pressed="true" data-feed="timeline">Linha do tempo</button>
+                <button type="button" class="seg-btn" aria-pressed="false" data-feed="notinhas">Notinhas e fios</button>
               </div>
-              <div class="eca-meta-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-                <span>Nenhum RG ou CPF armazenado pelo Soul</span>
+            </div>
+            <div class="bento-visual">
+              <figure class="phone bento-phone-single">
+                <div class="phone-screen">
+                  <img id="feed-img" src="imgs/TL.png" alt="Linha do tempo cronológica no aplicativo Soul" />
+                </div>
+              </figure>
+            </div>
+          </article>
+
+          <!-- CARD 2: PERFIS PERSONALIZÁVEIS (5 cols) -->
+          <article class="bento-card bento-profile-studio col-5" id="perfis">
+            <div class="bento-pad">
+              <h3 class="bento-title" id="profile-title">Perfis no modo Artistas</h3>
+              <p class="bento-text" id="profile-desc">
+                Grade dinâmica feita para fotos e ilustrações em formatos reais, sem obrigar você a cortar tudo em quadrados iguais.
+              </p>
+              <div class="seg-control" role="group" aria-label="Modos de perfil">
+                <button type="button" class="seg-btn" aria-pressed="true" data-profile="artistas">Artistas</button>
+                <button type="button" class="seg-btn" aria-pressed="false" data-profile="criativo">Criativo</button>
+                <button type="button" class="seg-btn" aria-pressed="false" data-profile="padrao">Padrão</button>
+                <button type="button" class="seg-btn" aria-pressed="false" data-profile="editar">Editor</button>
+              </div>
+              <div class="swatch-bar" role="group" aria-label="Cor de destaque do perfil">
+                <button type="button" class="swatch-btn" aria-pressed="true" aria-label="Roxo Soul" data-accent="#7366D0" style="background: #7366D0;"></button>
+                <button type="button" class="swatch-btn" aria-pressed="false" aria-label="Verde" data-accent="#1F9D7A" style="background: #1F9D7A;"></button>
+                <button type="button" class="swatch-btn" aria-pressed="false" aria-label="Azul" data-accent="#2B8AE2" style="background: #2B8AE2;"></button>
+                <button type="button" class="swatch-btn" aria-pressed="false" aria-label="Ocre" data-accent="#D99B26" style="background: #D99B26;"></button>
+                <button type="button" class="swatch-btn" aria-pressed="false" aria-label="Coral" data-accent="#E8533F" style="background: #E8533F;"></button>
+                <span class="swatch-hint">Cor de destaque</span>
+              </div>
+            </div>
+            <div class="bento-visual">
+              <figure class="phone bento-phone-single">
+                <div class="phone-screen">
+                  <img id="profile-img" src="imgs/Artistico.png" alt="Perfil no modo Artistas do aplicativo Soul" />
+                </div>
+              </figure>
+            </div>
+          </article>
+
+          <!-- CARD 3: MENSAGENS PRIVADAS (5 cols) -->
+          <article class="bento-card col-5">
+            <div class="bento-pad">
+              <h3 class="bento-title">Mensagens privadas</h3>
+              <p class="bento-text">
+                Conversas diretas com criptografia que pertencem só a quem participa. Grupos já estão em desenvolvimento.
+              </p>
+              <p class="bento-note">
+                Denúncias dentro da conversa são arquivadas para análise sem repasse a terceiros. Veja a <a href="privacidade.html">política de privacidade</a>.
+              </p>
+            </div>
+            <div class="bento-visual">
+              <figure class="phone bento-phone-duo">
+                <div class="phone-screen">
+                  <img src="imgs/Msg1.png" alt="Tela de conversa direta no aplicativo Soul" />
+                </div>
+              </figure>
+              <figure class="phone bento-phone-duo">
+                <div class="phone-screen">
+                  <img src="imgs/Msg2.png" alt="Segunda tela de mensagens diretas no aplicativo Soul" />
+                </div>
+              </figure>
+            </div>
+          </article>
+
+          <!-- CARD 4: VÍDEOS COM TELA LIMPA (7 cols) -->
+          <article class="bento-card col-7">
+            <div class="bento-pad">
+              <h3 class="bento-title">Vídeos com poluição reduzida</h3>
+              <p class="bento-text">
+                Sua arte aparece inteira, sem camadas de ícones, avisos e texto tampando o vídeo. O suporte para vídeo ainda está em fase de testes no Beta e pode apresentar instabilidades.
+              </p>
+            </div>
+            <div class="bento-visual">
+              <figure class="phone bento-phone-duo">
+                <div class="phone-screen">
+                  <img src="imgs/Reel.png" alt="Tela limpa de vídeo no aplicativo Soul" />
+                </div>
+              </figure>
+              <figure class="phone bento-phone-duo">
+                <div class="phone-screen">
+                  <img src="imgs/Reel2.png" alt="Segundo exemplo de reprodução de vídeo no Soul" />
+                </div>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- GOVERNANÇA COMUNITÁRIA -->
+    <section class="section" id="votacao">
+      <div class="container">
+        <div class="gov-shell">
+          <div>
+            <h2 class="section-title">
+              Quem usa decide o que entra.<br />
+              <span>Sem executivo mudando tudo de surpresa.</span>
+            </h2>
+            <p class="section-desc" style="margin-bottom: 1rem;">
+              Novos recursos e regras do Soul entram em votação aberta dentro do próprio aplicativo.
+            </p>
+            <p class="section-desc">
+              Para barrar bots e campanhas coordenadas, votam contas confiáveis de usuários frequentes que constroem a comunidade no dia a dia.
+            </p>
+
+            <div class="quorum-grid">
+              <div class="quorum-box">
+                <div class="quorum-val is-green">60%</div>
+                <p class="quorum-desc">mínimo de votos favoráveis para aprovar uma proposta</p>
+              </div>
+              <div class="quorum-box">
+                <div class="quorum-val is-violet">10%</div>
+                <p class="quorum-desc">dos usuários ativos da rede como quórum mínimo</p>
+              </div>
+              <div class="quorum-box">
+                <div class="quorum-val">Real</div>
+                <p class="quorum-desc">voto restrito a contas confiáveis e frequentes</p>
               </div>
             </div>
           </div>
 
-          <div class="eca-text">
-            <h2 class="section-title">Por que o Soul é só para maiores de 16 anos</h2>
-            <p>
-              Levamos a sério o Estatuto da Criança e do Adolescente. Rede social não é lugar saudável para quem ainda está crescendo, muito menos sob a pressão de curtidas, comparação constante e hiperconectividade.
-            </p>
-            <p>
-              Por isso o acesso já nasce restrito a maiores de 16 anos com checagem intermediada pelas próprias lojas de aplicativos. E há uma regra clara: <strong>se a comunidade pautar e aprovar em votação, subimos o limite para 18 anos</strong>.
-            </p>
-          </div>
-        </div>
-
-        <div class="voices-wrap" id="comunidade">
-          <div class="voices-header">
-            <h2 class="section-title" style="margin-bottom: 0;">Quem quer sair do piloto automático das Big Techs</h2>
-            <p>Pessoas reais que acompanham a construção do Soul no Brasil.</p>
-          </div>
-
-          <div class="voices-list">
-            <article class="voice-item">
-              <p class="voice-quote">
-                "Cansada de ter o alcance limitado por algoritmos opacos que decidem qual opinião deve circular. A gente deve finalmente conseguir debater os rumos do país e trocar ideias sem o filtro corporativo de bilionários estrangeiros."
-              </p>
-              <div class="voice-author">
-                <span class="voice-name">Camila Fujii</span>
-                <span class="voice-role">Estudante de Engenharia, Paraná</span>
+          <div class="gov-phone-wrap">
+            <figure class="phone">
+              <div class="phone-screen">
+                <img src="imgs/Vote.png" alt="Tela de votação comunitária dentro do aplicativo Soul" />
               </div>
-            </article>
-
-            <article class="voice-item">
-              <p class="voice-quote">
-                "Hoje em dia, como as redes são controladas por um poder centralizado, a opinião contrária à deles sofre censura e supressão de alcance. Elas não ligam para o usuário, mas sim para os próprios interesses, a ponto de limitarem a nossa própria liberdade de expressão."
-              </p>
-              <div class="voice-author">
-                <span class="voice-name">João Antônio</span>
-                <span class="voice-role">Engenheiro, São Paulo</span>
-              </div>
-            </article>
-
-            <article class="voice-item">
-              <p class="voice-quote">
-                "Hoje, as redes sociais funcionam sob o controle absoluto do Vale do Silício. Era mais do que hora de termos um espaço genuinamente brasileiro, seguro e que liberte a nossa voz da tutela de algoritmos corporativos."
-              </p>
-              <div class="voice-author">
-                <span class="voice-name">Rodrigo Santos</span>
-                <span class="voice-role">Engenheiro, Paraná</span>
-              </div>
-            </article>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CLOSING CTA -->
-    <section class="closing-section">
-      <div class="container closing-inner">
-        <div>
-          <h2 class="closing-title">
-            Ajude a testar uma rede feita <em>por gente de verdade</em>.
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- 16+ ECA & VOZES DA COMUNIDADE -->
+    <section class="section" id="eca">
+      <div class="container">
+        <div class="trust-row">
+          <div class="eca-card">
+            <div>
+              <div class="eca-top">
+                <span class="age-chip">16+</span>
+                <span class="store-chip">Google Age Verification</span>
+              </div>
+              <h3 class="bento-title" style="margin-top: 1.25rem;">Verificação oficial pelas lojas</h3>
+              <p class="bento-text">
+                A confirmação de faixa etária acontece direto pela Apple ou pelo Google, sem enviar foto de documento para o Soul.
+              </p>
+            </div>
+
+            <div class="eca-checks">
+              <div class="eca-check">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Alinhado ao Estatuto da Criança e do Adolescente (ECA)</span>
+              </div>
+              <div class="eca-check">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Nenhum RG, CPF ou documento pessoal armazenado nos nossos servidores</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="eca-story">
+            <h2 class="section-title" style="font-size: clamp(1.65rem, 2.8vw, 2.3rem); margin-bottom: 0.25rem;">
+              Responsabilidade social antes de crescer a qualquer custo
+            </h2>
+            <p>
+              Redes sociais não são ambientes saudáveis para crianças e adolescentes em formação, expostos à busca por validação, comparação tóxica e hiperconectividade.
+            </p>
+            <p>
+              Por isso o acesso nasce restrito a maiores de 16 anos pelas próprias lojas de aplicativos. E há um compromisso aberto: <strong>se a comunidade pautar e aprovar em votação, subimos o limite para 18 anos</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-head section-head-center" id="comunidade">
+          <h2 class="section-title">
+            Feito por e para gente como a gente
           </h2>
-          <p class="closing-desc">
-            O Beta está aberto para quem cansou de ser produto na mão de monopólio estrangeiro e quer ajudar a moldar o Soul desde o começo.
+          <p class="section-desc">
+            Quem acompanha o projeto no Brasil e cansou de depender de algoritmos de fora.
           </p>
-          <div class="closing-actions">
-            <a href="https://forms.gle/5RBuByJqcdp2EkHt8" class="btn-paper" target="_blank" rel="noopener noreferrer">
+        </div>
+
+        <div class="voices-grid">
+          <article class="voice-card">
+            <p class="voice-text">
+              "Cansada de ter o alcance limitado por algoritmos opacos que decidem qual opinião deve circular. A gente deve finalmente conseguir debater os rumos do país e trocar ideias sem o filtro corporativo de bilionários estrangeiros."
+            </p>
+            <div class="voice-meta">
+              <div class="voice-avatar" aria-hidden="true">CF</div>
+              <div>
+                <div class="voice-name">Camila Fujii</div>
+                <div class="voice-role">Estudante de Engenharia, Paraná</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="voice-card">
+            <p class="voice-text">
+              "Hoje em dia, como as redes são controladas por um poder centralizado, a opinião contrária à deles sofre censura e supressão de alcance. Elas não ligam para o usuário, mas sim para os próprios interesses, a ponto de limitarem a nossa própria liberdade de expressão."
+            </p>
+            <div class="voice-meta">
+              <div class="voice-avatar" aria-hidden="true">JA</div>
+              <div>
+                <div class="voice-name">João Antônio</div>
+                <div class="voice-role">Engenheiro, São Paulo</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="voice-card">
+            <p class="voice-text">
+              "Hoje, as redes sociais funcionam sob o controle absoluto do Vale do Silício. Era mais do que hora de termos um espaço genuinamente brasileiro, seguro e que liberte a nossa voz da tutela de algoritmos corporativos."
+            </p>
+            <div class="voice-meta">
+              <div class="voice-avatar" aria-hidden="true">RS</div>
+              <div>
+                <div class="voice-name">Rodrigo Santos</div>
+                <div class="voice-role">Engenheiro, Paraná</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-mascot">
+            <img src="imgs/backgroundless.png" alt="Mascote do Soul" />
+          </div>
+          <h2 class="cta-title">Teste o Beta e ajude a construir o Soul</h2>
+          <p class="cta-desc">
+            Sem ser produto nas mãos de monopólio estrangeiro. Entre na lista do Beta e participe das primeiras votações da rede.
+          </p>
+          <div class="cta-actions">
+            <a href="https://forms.gle/5RBuByJqcdp2EkHt8" class="btn btn-pearl btn-lg" target="_blank" rel="noopener noreferrer">
               Garantir acesso ao Beta
             </a>
-            <a href="filosofia.html" class="btn-ghost">
+            <a href="filosofia.html" class="btn btn-glass btn-lg">
               Ler nossa filosofia
             </a>
-          </div>
-        </div>
-
-        <div class="closing-mascot-wrap">
-          <div class="closing-mascot-card">
-            <img src="imgs/backgroundless.png" alt="Mascote do Soul meditando com estrela violeta" />
           </div>
         </div>
       </div>
@@ -1681,11 +1599,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="footer-brand-name">Soul</span>
-        <span class="footer-note">2026 Soul. Feito no Brasil, para gente como a gente.</span>
+      <div class="footer-left">
+        <strong>Soul</strong>
+        <span>2026 Soul. Feito no Brasil, para gente como a gente.</span>
       </div>
-
       <div class="footer-links">
         <a href="index.html">Versão atual</a>
         <a href="privacidade.html">Privacidade (LGPD)</a>
@@ -1699,10 +1616,9 @@
     </div>
   </footer>
 
-  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada do aplicativo">
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar imagem ampliada">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar imagem">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
         <line x1="18" y1="6" x2="6" y2="18"></line>
         <line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
@@ -1712,150 +1628,118 @@
 
   <script>
     (function () {
-      // Mobile menu drawer
-      const menuToggle = document.getElementById('menu-toggle');
-      const mobileDrawer = document.getElementById('mobile-drawer');
-      if (menuToggle && mobileDrawer) {
-        menuToggle.addEventListener('click', () => {
-          const open = mobileDrawer.classList.toggle('is-open');
-          menuToggle.setAttribute('aria-expanded', String(open));
+      // Mobile menu
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileSheet = document.getElementById('mobile-sheet');
+      if (menuBtn && mobileSheet) {
+        menuBtn.addEventListener('click', () => {
+          const open = mobileSheet.classList.toggle('is-open');
+          menuBtn.setAttribute('aria-expanded', String(open));
         });
-        mobileDrawer.querySelectorAll('a').forEach((link) => {
-          link.addEventListener('click', () => {
-            mobileDrawer.classList.remove('is-open');
-            menuToggle.setAttribute('aria-expanded', 'false');
+        mobileSheet.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => {
+            mobileSheet.classList.remove('is-open');
+            menuBtn.setAttribute('aria-expanded', 'false');
           });
         });
       }
 
-      // Interactive App Tour
-      const tourData = {
+      // Bento hover spotlight (Linear/Raycast subtle light tracking)
+      document.querySelectorAll('.bento-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // Feed / Notinhas toggle
+      const feedData = {
         timeline: {
-          caption: 'Linha do tempo: ordem cronológica pura e busca por tags',
-          images: [
-            { src: 'imgs/TL.png', alt: 'Linha do tempo cronológica no aplicativo Soul' }
-          ]
+          title: 'Linha do tempo cronológica',
+          desc: 'Quem você segue posta e aparece na hora. Sem corte artificial de alcance, sem anúncio empurrado no meio e sem feed inundado de texto gerado por IA.',
+          src: 'imgs/TL.png',
+          alt: 'Linha do tempo cronológica no aplicativo Soul'
         },
         notinhas: {
-          caption: 'Notinhas: textos curtos, citações e fios de conversa',
-          images: [
-            { src: 'imgs/Notas.png', alt: 'Área de Notinhas no aplicativo Soul' }
-          ]
-        },
-        videos: {
-          caption: 'Vídeos: tela quase livre de interface (recurso em testes)',
-          images: [
-            { src: 'imgs/Reel.png', alt: 'Tela de vídeo limpo no aplicativo Soul' },
-            { src: 'imgs/Reel2.png', alt: 'Segundo exemplo de vídeo no aplicativo Soul' }
-          ]
-        },
-        mensagens: {
-          caption: 'Mensagens: conversas privadas criptografadas',
-          images: [
-            { src: 'imgs/Msg1.png', alt: 'Conversa direta no aplicativo Soul' },
-            { src: 'imgs/Msg2.png', alt: 'Segunda tela de mensagens diretas no aplicativo Soul' }
-          ]
+          title: 'Notinhas, citações e fios',
+          desc: 'Espaço aberto para escrever o que pensa, destacar trechos com contexto e estruturar fios de conversa. Respeito vem antes de barulho.',
+          src: 'imgs/Notas.png',
+          alt: 'Área de Notinhas no aplicativo Soul'
         }
       };
 
-      const tourTabs = Array.from(document.querySelectorAll('.tour-tab'));
-      const tourPhones = document.getElementById('tour-phones');
-      const tourCaption = document.getElementById('tour-caption');
+      const feedBtns = document.querySelectorAll('[data-feed]');
+      const feedTitle = document.getElementById('feed-title');
+      const feedDesc = document.getElementById('feed-desc');
+      const feedImg = document.getElementById('feed-img');
 
-      function selectTour(key) {
-        const item = tourData[key];
-        if (!item || !tourPhones) return;
-
-        tourTabs.forEach((tab) => {
-          tab.setAttribute('aria-selected', String(tab.dataset.tour === key));
-        });
-
-        tourPhones.classList.toggle('is-duo', item.images.length > 1);
-        tourPhones.innerHTML = item.images
-          .map(
-            (img) => `
-            <figure class="device-frame">
-              <div class="device-screen">
-                <img src="${img.src}" alt="${img.alt}" />
-              </div>
-            </figure>`
-          )
-          .join('');
-
-        if (tourCaption) {
-          tourCaption.textContent = item.caption;
-        }
-      }
-
-      tourTabs.forEach((tab, idx) => {
-        tab.addEventListener('click', () => selectTour(tab.dataset.tour));
-        tab.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-            e.preventDefault();
-            const next = tourTabs[(idx + 1) % tourTabs.length];
-            next.focus();
-            selectTour(next.dataset.tour);
-          } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-            e.preventDefault();
-            const prev = tourTabs[(idx - 1 + tourTabs.length) % tourTabs.length];
-            prev.focus();
-            selectTour(prev.dataset.tour);
+      feedBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = feedData[btn.dataset.feed];
+          if (!item) return;
+          feedBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          if (feedTitle) feedTitle.textContent = item.title;
+          if (feedDesc) feedDesc.textContent = item.desc;
+          if (feedImg) {
+            feedImg.src = item.src;
+            feedImg.alt = item.alt;
           }
         });
       });
 
-      // Profile Mode & Accent Switcher
+      // Profile modes & accent color
       const profileData = {
         artistas: {
+          title: 'Perfis no modo Artistas',
+          desc: 'Grade dinâmica feita para fotos e ilustrações em formatos reais, sem obrigar você a cortar tudo em quadrados iguais.',
           src: 'imgs/Artistico.png',
-          alt: 'Perfil no modo Artistas do aplicativo Soul',
-          title: 'Modo Artistas',
-          desc: 'Uma grade dinâmica que dá espaço real para fotos, ilustrações e séries visuais em formatos diferentes, sem obrigar você a cortar tudo em quadrados iguais.'
+          alt: 'Perfil no modo Artistas do aplicativo Soul'
         },
         criativo: {
+          title: 'Perfis no modo Criativo',
+          desc: 'Destaque central para a sua obra principal em vitrine aberta, pensado para criadores que exploram novos formatos.',
           src: 'imgs/Criativo.png',
-          alt: 'Perfil no modo Criativo do aplicativo Soul',
-          title: 'Modo Criativo',
-          desc: 'Destaque central para a sua obra principal sobre fundo livre, pensado para criadores que querem montar uma vitrine própria.'
+          alt: 'Perfil no modo Criativo do aplicativo Soul'
         },
         padrao: {
+          title: 'Perfis no modo Padrão',
+          desc: 'Grade limpa e direta para quem prefere praticidade sem precisar configurar muita coisa.',
           src: 'imgs/Padrao.png',
-          alt: 'Perfil no modo Padrão do aplicativo Soul',
-          title: 'Modo Padrão',
-          desc: 'Grade direta e organizada para quem prefere praticidade sem precisar configurar muita coisa.'
+          alt: 'Perfil no modo Padrão do aplicativo Soul'
         },
         editar: {
-          src: 'imgs/Perfil 2.png',
-          alt: 'Editor de perfil e seleção de cor de destaque do aplicativo Soul',
           title: 'Cores, foto e bio no seu ritmo',
-          desc: 'Troque nome de exibição, foto, bio e cor de destaque do perfil direto pelo aplicativo em poucos toques.'
+          desc: 'Troque nome de exibição, foto, bio e a cor de destaque do seu perfil direto pelo aplicativo.',
+          src: 'imgs/Perfil 2.png',
+          alt: 'Editor de perfil e seleção de cor no aplicativo Soul'
         }
       };
 
       const profileBtns = document.querySelectorAll('[data-profile]');
-      const profileImg = document.getElementById('profile-img');
       const profileTitle = document.getElementById('profile-title');
       const profileDesc = document.getElementById('profile-desc');
+      const profileImg = document.getElementById('profile-img');
 
       profileBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const item = profileData[btn.dataset.profile];
           if (!item) return;
           profileBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          if (profileTitle) profileTitle.textContent = item.title;
+          if (profileDesc) profileDesc.textContent = item.desc;
           if (profileImg) {
             profileImg.src = item.src;
             profileImg.alt = item.alt;
           }
-          if (profileTitle) profileTitle.textContent = item.title;
-          if (profileDesc) profileDesc.textContent = item.desc;
         });
       });
 
-      const colorDots = document.querySelectorAll('[data-accent]');
-      colorDots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          colorDots.forEach((d) => d.setAttribute('aria-pressed', String(d === dot)));
-          document.documentElement.style.setProperty('--studio-accent', dot.dataset.accent);
+      const swatches = document.querySelectorAll('[data-accent]');
+      swatches.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          swatches.forEach((s) => s.setAttribute('aria-pressed', String(s === btn)));
+          document.documentElement.style.setProperty('--studio-accent', btn.dataset.accent);
         });
       });
 
@@ -1870,13 +1754,11 @@
         lightbox.classList.remove('is-open');
         if (lightboxImg) lightboxImg.src = '';
         document.body.style.overflow = '';
-        if (lastTrigger && typeof lastTrigger.focus === 'function') {
-          lastTrigger.focus();
-        }
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
       }
 
       document.addEventListener('click', (e) => {
-        const img = e.target.closest('.device-screen img');
+        const img = e.target.closest('.phone-screen img');
         if (img && lightbox && lightboxImg) {
           lastTrigger = img;
           lightboxImg.src = img.currentSrc || img.src;
@@ -1885,16 +1767,12 @@
           document.body.style.overflow = 'hidden';
           if (lightboxClose) lightboxClose.focus();
         } else if (lightbox && lightbox.classList.contains('is-open')) {
-          if (e.target === lightbox || e.target.closest('#lightbox-close')) {
-            closeLightbox();
-          }
+          if (e.target === lightbox || e.target.closest('#lightbox-close')) closeLightbox();
         }
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && lightbox && lightbox.classList.contains('is-open')) {
-          closeLightbox();
-        }
+        if (e.key === 'Escape' && lightbox && lightbox.classList.contains('is-open')) closeLightbox();
       });
     })();
   </script>
